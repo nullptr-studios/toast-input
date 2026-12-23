@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and '$(TOAST_EDITOR_SDK)' != ''">$([MSBuild]::EnsureTrailingSlash('$(TOAST_EDITOR_SDK)'))</ToastEditorDir>
+		<ToastEditorBuild>$(MSBuildThisFileDirectory)..\..\toast-editor\build\windows\x64\</ToastEditorBuild>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and Exists('$(ToastEditorBuild)debug\sdk\editor\EditorExtension.props')">$(ToastEditorBuild)debug\sdk\editor\</ToastEditorDir>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and Exists('$(ToastEditorBuild)releasedbg\sdk\editor\EditorExtension.props')">$(ToastEditorBuild)releasedbg\sdk\editor\</ToastEditorDir>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' == '' and Exists('$(ToastEditorBuild)release\sdk\editor\EditorExtension.props')">$(ToastEditorBuild)release\sdk\editor\</ToastEditorDir>
+		<ToastEditorDir Condition="'$(ToastEditorDir)' != ''">$([MSBuild]::EnsureTrailingSlash('$(ToastEditorDir)'))</ToastEditorDir>
+	</PropertyGroup>
+	<Import Project="$(ToastEditorDir)EditorExtension.props" />
+	<PropertyGroup>
+		<RootNamespace>editor.Haptics</RootNamespace>
+		<AssemblyName>toast-input.editor</AssemblyName>
+		<ToastExt_com_toast_curves Condition="'$(ToastExt_com_toast_curves)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\toast-curves\editor\Shared')">$(MSBuildThisFileDirectory)..\..\toast-curves\</ToastExt_com_toast_curves>
+		<ToastExt_com_toast_curves Condition="'$(ToastExt_com_toast_curves)' == ''">$(MSBuildThisFileDirectory)..\build\deps\.src\toast-curves\</ToastExt_com_toast_curves>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="$(ToastExt_com_toast_curves)editor\Shared\**\*.cs" LinkBase="Shared" />
+	</ItemGroup>
+</Project>

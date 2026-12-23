@@ -1,0 +1,19 @@
+name = "Toast Input"
+author = "nullptr Studios"
+
+id = "com.nullptr.toast.input"
+
+namespace = "input"
+
+version = [1, 0, 0]
+
+dependencies = ["https://github.com/nullptr-studios/toast-curves"]
+
+[Metadata]
+color = "Green"
+icon = "gamepad-2"
+description = "Action-bind based input system for Toast Engine"
+
+[Config]
+order = 64
+after_dependencies = false
